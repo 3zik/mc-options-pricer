@@ -1,0 +1,31 @@
+{
+  // Run through CMake Tools so the active preset (and its MSVC environment) is used.
+  // Pick presets with "CMake: Select Configure Preset" first.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "configure",
+      "type": "cmake",
+      "command": "configure",
+      "preset": "${command:cmake.activeConfigurePresetName}",
+      "problemMatcher": []
+    },
+    {
+      "label": "build",
+      "type": "cmake",
+      "command": "build",
+      "targets": ["all"],
+      "preset": "${command:cmake.activeBuildPresetName}",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$msCompile", "$gcc"]
+    },
+    {
+      "label": "test",
+      "type": "cmake",
+      "command": "test",
+      "preset": "${command:cmake.activeTestPresetName}",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}

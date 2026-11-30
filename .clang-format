@@ -1,0 +1,14 @@
+# Matches the existing code; check with: clang-format --dry-run include/mcp/**/*.hpp
+BasedOnStyle: Google
+IndentWidth: 4
+ColumnLimit: 100
+AccessModifierOffset: -4
+DerivePointerAlignment: false
+PointerAlignment: Left
+AllowShortIfStatementsOnASingleLine: AllIfsAndElse
+AllowShortLoopsOnASingleLine: true
+AllowShortFunctionsOnASingleLine: All
+AllowShortLambdasOnASingleLine: All
+IncludeBlocks: Preserve
+SpacesBeforeTrailingComments: 2
+FixNamespaceComments: true

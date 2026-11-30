@@ -1,0 +1,29 @@
+{
+  // Windows/MSVC debugger. Select the msvc-debug preset for symbols; msvc-release
+  // has no debug info. Both configurations build first via the "build" task.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug mcp_cli",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/${command:cmake.activeConfigurePresetName}/mcp_cli.exe",
+      "args": ["--type", "call", "--strike", "105", "--paths", "100000", "--threads", "2"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "preLaunchTask": "build"
+    },
+    {
+      "name": "Debug mcp_tests",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/${command:cmake.activeConfigurePresetName}/mcp_tests.exe",
+      // --break stops in the debugger at the first failing assertion. Add a test
+      // name or tag (e.g. "[repro]") to run a subset; "~[slow]" skips slow tests.
+      "args": ["--break", "~[slow]"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "preLaunchTask": "build"
+    }
+  ]
+}

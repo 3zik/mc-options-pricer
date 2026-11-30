@@ -1,0 +1,11 @@
+{
+  // CMake Tools reads CMakePresets.json. For the msvc-* presets it loads the
+  // x64 Visual Studio environment itself (from "architecture"/"toolset").
+  "cmake.useCMakePresets": "always",
+  "cmake.configureOnOpen": true,
+  "cmake.ctest.parallelJobs": 8,
+  "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+  "C_Cpp.formatting": "clangFormat",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true
+}

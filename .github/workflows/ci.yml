@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    name: ${{ matrix.preset }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, preset: gcc-release }
+          - { os: ubuntu-24.04, preset: clang-release }
+          - { os: windows-2022, preset: msvc-release }
+          - { os: ubuntu-24.04, preset: asan-ubsan }
+          - { os: ubuntu-24.04, preset: tsan }
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Ninja
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+
+      # Ubuntu 24.04 runners use 32 bits of mmap randomisation, which collides
+      # with the ASan/TSan shadow memory layout ("unexpected memory mapping").
+      - name: Allow sanitizer shadow mappings
+        if: contains(matrix.preset, 'san')
+        run: sudo sysctl -w vm.mmap_rnd_bits=28
+
+      # x64 cl.exe plus the CMake and Ninja that ship with Visual Studio.
+      - name: MSVC developer environment
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      # FetchContent downloads (Catch2, Google Benchmark) are pinned by URL and
+      # SHA256 in CMakeLists.txt, so the cache key only needs that file.
+      - name: Cache FetchContent
+        uses: actions/cache@v4
+        with:
+          path: .fetchcontent
+          key: fetchcontent-${{ matrix.os }}-${{ matrix.preset }}-${{ hashFiles('CMakeLists.txt') }}
+
+      - name: Configure
+        run: >
+          cmake --preset ${{ matrix.preset }}
+          -DMCP_WARNINGS_AS_ERRORS=ON
+          -DMCP_BUILD_BENCH=ON
+          -DFETCHCONTENT_BASE_DIR=${{ github.workspace }}/.fetchcontent
+
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }}
+
+      - name: Test
+        run: ctest --preset ${{ matrix.preset }} -j 4
