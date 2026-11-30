@@ -604,7 +604,7 @@ Numbered H0, H1, ... Measured numbers are from `docs/results/heston.md` (Ryzen 7
 | `models/heston.hpp` | `HestonParams` (parameters, `init`, `spot`, `discount_factor`), `HestonEuler`, `HestonQE` |
 | `analytic/heston.hpp` | `integrate`, `integrate_to_infinity` (adaptive Gauss-Kronrod), `heston_cf`, `heston_price` |
 | `apps/heston_study.cpp` | prints every table in `docs/results/heston.md`, writes `docs/results/heston_smile.csv` |
-| `tests/test_heston.cpp` | published values, Black-Scholes limit, martingale property, convergence of both schemes |
+| `tests/test_heston.cpp` | reference values (published and recalled), Black-Scholes limit, martingale property, convergence of both schemes |
 
 The engine is untouched. Heston is a `Model` with `n_factors = 2`, `n_state = 2` (rows: log S, v), exactly as the core engine's table predicted. `price()`, `price_cv()`, `generate_paths` and the regression pins are unchanged.
 

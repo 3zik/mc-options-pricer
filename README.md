@@ -1,4 +1,5 @@
 # mc-options-pricer
+![CI](https://github.com/3zik/mc-options-pricer/actions/workflows/ci.yml/badge.svg)
 
 A header-only C++20 Monte Carlo engine for pricing options under Black-Scholes and Heston dynamics. It uses a counter-based Philox RNG and a fixed block decomposition with pairwise reduction, so for a given seed and binary the price and standard error are bitwise identical at any thread count. On top of the engine it has variance reduction (antithetic variates and control variates), three Greek estimators, an implied-vol solver, Asian and barrier payoffs, two Heston discretisation schemes checked against a semi-analytic price, and a delta-hedging P&L simulator. Every numerical feature is tested against an analytic or independent reference.
 
